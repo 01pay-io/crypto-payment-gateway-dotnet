@@ -32,7 +32,7 @@ public sealed class OnePayException : Exception
 /// </summary>
 public sealed class OnePayClient : IDisposable
 {
-    public const string Version = "1.6.0";
+    public const string Version = "1.7.0";
     public const string DefaultUrl = "https://app.01pay.io";
     private const int MaxBytes = 1 << 20;
 
@@ -81,6 +81,10 @@ public sealed class OnePayClient : IDisposable
 
     public async Task<IReadOnlyList<Coin>> CoinsAsync(CancellationToken ct = default) =>
         (await Call<Items<Coin>>(HttpMethod.Get, "/v1/coins", ct: ct).ConfigureAwait(false)).List;
+
+    /// <summary>The currencies a price may be in now.</summary>
+    public async Task<IReadOnlyList<Currency>> CurrenciesAsync(CancellationToken ct = default) =>
+        (await Call<Items<Currency>>(HttpMethod.Get, "/v1/currencies", ct: ct).ConfigureAwait(false)).List;
 
     // ── hosted checkout: send the buyer to PayUrl ──
 

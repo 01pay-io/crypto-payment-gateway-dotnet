@@ -31,6 +31,16 @@ var checkout = await pay.CreateCheckoutAsync(new CheckoutParams("A-1001", 49.90m
 // send the buyer to checkout.PayUrl
 ```
 
+## Prices in another currency
+
+If your prices are not in dollars, send them as they are. 01Pay converts the price at the current rate when the order is opened, and the buyer sees your price and the exact amount in the coin.
+
+```csharp
+var checkout = await pay.CreateCheckoutAsync(new CheckoutParams("A-1002", 1000m, "CZK"));
+```
+
+When the order is paid, compare `PriceAmount` and `PriceCurrency` of the payment with your order. `CurrenciesAsync()` lists the currencies available now.
+
 ## Handle the webhook (ASP.NET Core)
 
 ```csharp
@@ -91,6 +101,7 @@ You get the same signed webhook as for a real payment. Before you launch, replac
 | Read a checkout | `GetCheckoutAsync()` | `GET /v1/checkouts/:id` |
 | Pick a coin on your own page | `PickCoinAsync()` | `POST /v1/checkouts/:id/coin` |
 | Coins, networks and minimums | `CoinsAsync()` | `GET /v1/coins` |
+| Currencies a price may be in | `CurrenciesAsync()` | `GET /v1/currencies` |
 | Invoice in a chosen coin (H2H) | `CreateInvoiceAsync()` | `POST /v1/invoices` |
 | Read an invoice | `GetInvoiceAsync()` | `GET /v1/invoices/:id` |
 | Find invoices | `ListInvoicesAsync()` | `GET /v1/invoices` |
